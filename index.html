@@ -1,0 +1,285 @@
+<!--
+  MTC project page — "coming soon" placeholder.
+  Drop this file into a GitHub repo (as index.html) and enable GitHub Pages.
+
+  TO FILL IN LATER, edit the marked spots below:
+    [1] <title> in <head>
+    [2] venue badge text
+    [3] paper title + tagline
+    [4] author list + affiliations
+    [5] resource buttons — replace the disabled "coming soon" pills with real <a> links
+
+  No build step. Pure HTML/CSS, single file.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- [1] page title -->
+<title>MTC — Moving Through Clutter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #0b0c0e;
+    --bg-soft:   #131417;
+    --ink:       #ecebe5;
+    --ink-dim:   #9b9c98;
+    --ink-faint: #5a5c5e;
+    --accent:    #79d6c4;
+    --line:      rgba(236, 235, 229, 0.10);
+    --line-soft: rgba(236, 235, 229, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Spline Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ----- atmosphere: dot grid + soft glow + grain ----- */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at center, var(--line-soft) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 38%, #000 30%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 50% 30%, rgba(121, 214, 196, 0.07), transparent 70%),
+      radial-gradient(40% 40% at 78% 75%, rgba(121, 214, 196, 0.04), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+    to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+  }
+
+  /* corner brackets — blueprint framing */
+  .frame { position: fixed; inset: 22px; pointer-events: none; z-index: 1; }
+  .frame span {
+    position: absolute; width: 16px; height: 16px;
+    border: 1px solid var(--line);
+  }
+  .frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+  .frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+  .frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+  main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(72px, 14vh, 150px) 28px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* staggered entrance */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.16s; }
+  .d3 { animation-delay: 0.27s; } .d4 { animation-delay: 0.38s; }
+  .d5 { animation-delay: 0.50s; } .d6 { animation-delay: 0.62s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* [2] venue badge */
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(121, 214, 196, 0.32);
+    border-radius: 999px;
+    padding: 7px 16px;
+    background: rgba(121, 214, 196, 0.05);
+  }
+
+  /* [3] title + tagline */
+  .title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7.5vw, 78px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin-top: 34px;
+    max-width: 16ch;
+  }
+  .title em { font-style: italic; color: var(--accent); }
+
+  .tagline {
+    color: var(--ink-dim);
+    font-size: clamp(15px, 2vw, 18px);
+    margin-top: 22px;
+    max-width: 54ch;
+    line-height: 1.5;
+  }
+
+  /* [4] authors */
+  .authors {
+    margin-top: 38px;
+    font-size: 16.5px;
+    color: var(--ink);
+  }
+  .authors a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
+  .authors a:hover { color: var(--accent); border-color: var(--accent); }
+  .authors sup { color: var(--accent); font-size: 0.7em; }
+
+  .affil {
+    margin-top: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-faint);
+  }
+  .affil sup { color: var(--accent); }
+
+  /* [5] resource buttons */
+  .links {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    background: var(--bg-soft);
+    cursor: not-allowed;
+    user-select: none;
+    transition: all 0.2s ease;
+  }
+  .btn .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
+  .btn .soon {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 2px;
+  }
+  /* when you swap a button for a real <a class="btn live" href="...">, it lights up */
+  a.btn.live {
+    cursor: pointer;
+    color: var(--ink);
+    border-color: rgba(121, 214, 196, 0.4);
+    text-decoration: none;
+  }
+  a.btn.live .dot { background: var(--accent); }
+  a.btn.live:hover { background: rgba(121, 214, 196, 0.08); transform: translateY(-1px); }
+
+  .release {
+    margin-top: 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pulse {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(121, 214, 196, 0.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(121, 214, 196, 0.45); }
+    70%  { box-shadow: 0 0 0 9px rgba(121, 214, 196, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(121, 214, 196, 0); }
+  }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 520px) {
+    .frame { inset: 14px; }
+    main { padding-top: 88px; }
+  }
+</style>
+</head>
+<body>
+  <div class="frame"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+
+  <main>
+    <!-- [2] venue -->
+    <div class="badge rise d1">ActiVis Workshop @ CVPR 2026</div>
+
+    <!-- [3] title — replace with the real paper title -->
+    <h1 class="title rise d2">Moving Through <em>Clutter</em></h1>
+    <p class="tagline rise d2">Scene-aware whole-body humanoid locomotion in cluttered 3D environments.</p>
+
+    <!-- [4] authors — replace names / affiliations / links -->
+    <div class="authors rise d3">
+      <a href="#">Beichen&nbsp;Wang</a><sup>1</sup>,
+      <a href="#">Author&nbsp;Two</a><sup>1</sup>,
+      <a href="#">Author&nbsp;Three</a><sup>2</sup>,
+      <a href="#">Xuesu&nbsp;Xiao</a><sup>1</sup>
+    </div>
+    <div class="affil rise d3"><sup>1</sup>&nbsp;George Mason University &nbsp;·&nbsp; <sup>2</sup>&nbsp;Affiliation</div>
+
+    <!-- [5] resources — these are disabled placeholders.
+         To activate one, replace the <span class="btn"> with:
+           <a class="btn live" href="https://..." target="_blank" rel="noopener"><span class="dot"></span>arXiv</a>
+    -->
+    <div class="links rise d4">
+      <span class="btn"><span class="dot"></span>Paper<span class="soon">soon</span></span>
+      <span class="btn"><span class="dot"></span>arXiv<span class="soon">soon</span></span>
+      <span class="btn"><span class="dot"></span>Code<span class="soon">soon</span></span>
+      <span class="btn"><span class="dot"></span>Video<span class="soon">soon</span></span>
+    </div>
+
+    <div class="release rise d5"><span class="pulse"></span>Code, data &amp; paper coming soon</div>
+  </main>
+
+  <footer class="rise d6">© 2026 · MTC · RobotiXX Lab, George Mason University</footer>
+</body>
+</html>
