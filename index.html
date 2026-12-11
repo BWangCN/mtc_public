@@ -1,286 +1,139 @@
-<!--
-  MTC project page — "coming soon" placeholder.
-  Drop this file into a GitHub repo (as index.html) and enable GitHub Pages.
-
-  TO FILL IN LATER, edit the marked spots below:
-    [1] <title> in <head>
-    [2] venue badge text
-    [3] paper title + tagline
-    [4] author list + affiliations
-    [5] resource buttons — replace the disabled "coming soon" pills with real <a> links
-
-  No build step. Pure HTML/CSS, single file.
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- [1] page title -->
-<title>MTC — Moving Through Clutter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Real-world environments are often highly cluttered, so humanoids must learn to move through clutter. We provide a VR-based data collection system that helps humanoids learn scene-aware locomotion from human demonstrations, without the high cost of physically rebuilding real environments.">
+<title>Moving Through Clutter</title>
+<meta name="claude:search" content="Academic project page for Moving Through Clutter: a VR-based data collection system for humanoids that learn scene-aware locomotion through clutter from human demonstrations. A white page with the RobotiXX lab logo in the top right corner, a TL;DR, paper and code buttons for MTC and MTC 2.0, a wide teaser video, two small colour-coded cards (orange MTC, then blue MTC 2.0, coming soon) joined by an arrow, then the papers' system figures, videos and pictures from capture to MTC's results on a real G1 robot, with viridis depth maps of the robot's views. In the style of the Nerfies research project page.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
 <style>
-  :root {
-    --bg:        #0b0c0e;
-    --bg-soft:   #131417;
-    --ink:       #ecebe5;
-    --ink-dim:   #9b9c98;
-    --ink-faint: #5a5c5e;
-    --accent:    #79d6c4;
-    --line:      rgba(236, 235, 229, 0.10);
-    --line-soft: rgba(236, 235, 229, 0.06);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html, body { height: 100%; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Spline Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* ----- atmosphere: dot grid + soft glow + grain ----- */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: radial-gradient(circle at center, var(--line-soft) 1px, transparent 1px);
-    background-size: 26px 26px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 38%, #000 30%, transparent 78%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(60% 50% at 50% 30%, rgba(121, 214, 196, 0.07), transparent 70%),
-      radial-gradient(40% 40% at 78% 75%, rgba(121, 214, 196, 0.04), transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-    animation: drift 18s ease-in-out infinite alternate;
-  }
-  @keyframes drift {
-    from { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
-    to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
-  }
-
-  /* corner brackets — blueprint framing */
-  .frame { position: fixed; inset: 22px; pointer-events: none; z-index: 1; }
-  .frame span {
-    position: absolute; width: 16px; height: 16px;
-    border: 1px solid var(--line);
-  }
-  .frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-  .frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-  .frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-  .frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-
-  main {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    width: 100%;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: clamp(72px, 14vh, 150px) 28px 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  /* staggered entrance */
-  .rise { opacity: 0; transform: translateY(14px); animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
-  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.16s; }
-  .d3 { animation-delay: 0.27s; } .d4 { animation-delay: 0.38s; }
-  .d5 { animation-delay: 0.50s; } .d6 { animation-delay: 0.62s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-
-  /* [2] venue badge */
-  .badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(121, 214, 196, 0.32);
-    border-radius: 999px;
-    padding: 7px 16px;
-    background: rgba(121, 214, 196, 0.05);
-  }
-
-  /* [3] title + tagline */
-  .title {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-size: clamp(40px, 7.5vw, 78px);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
-    margin-top: 34px;
-    max-width: 16ch;
-  }
-  .title em { font-style: italic; color: var(--accent); }
-
-  .tagline {
-    color: var(--ink-dim);
-    font-size: clamp(15px, 2vw, 18px);
-    margin-top: 22px;
-    max-width: 54ch;
-    line-height: 1.5;
-  }
-
-  /* [4] authors */
-  .authors {
-    margin-top: 38px;
-    font-size: 16.5px;
-    color: var(--ink);
-  }
-  .authors a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.2s, color 0.2s; }
-  .authors a:hover { color: var(--accent); border-color: var(--accent); }
-  .authors sup { color: var(--accent); font-size: 0.7em; }
-
-  .affil {
-    margin-top: 12px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.02em;
-    color: var(--ink-faint);
-  }
-  .affil sup { color: var(--accent); }
-
-  /* [5] resource buttons */
-  .links {
-    margin-top: 44px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 11px 20px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--ink-dim);
-    background: var(--bg-soft);
-    cursor: not-allowed;
-    user-select: none;
-    transition: all 0.2s ease;
-  }
-  .btn .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
-  .btn .soon {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-left: 2px;
-  }
-  /* when you swap a button for a real <a class="btn live" href="...">, it lights up */
-  a.btn.live {
-    cursor: pointer;
-    color: var(--ink);
-    border-color: rgba(121, 214, 196, 0.4);
-    text-decoration: none;
-  }
-  a.btn.live .dot { background: var(--accent); }
-  a.btn.live:hover { background: rgba(121, 214, 196, 0.08); transform: translateY(-1px); }
-
-  .release {
-    margin-top: 40px;
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pulse {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(121, 214, 196, 0.5);
-    animation: pulse 2.2s infinite;
-  }
-  @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(121, 214, 196, 0.45); }
-    70%  { box-shadow: 0 0 0 9px rgba(121, 214, 196, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(121, 214, 196, 0); }
-  }
-
-  footer {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 28px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: var(--ink-faint);
-  }
-
-  @media (max-width: 520px) {
-    .frame { inset: 14px; }
-    main { padding-top: 88px; }
-  }
+:root{color-scheme:light;--mtc:#e07b00;--mtc-ink:#a35200;--mtc-tint:#fff7ee;--next:#1f6feb;--next-ink:#1551ad;--next-tint:#f0f5ff;--ink:#262626;--muted:#555}
+*{min-width:0}
+html,body{background:#fff;color:var(--ink)}
+body{font-family:"Noto Sans",system-ui,sans-serif;font-size:16px;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:56px 16px 20px;text-align:center}
+.lab-logo{position:absolute;top:14px;right:20px;display:block;line-height:0}
+.lab-logo img{height:50px;width:auto}
+.lab-logo:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media(max-width:700px){.lab-logo{top:10px;right:12px}.lab-logo img{height:30px}}
+.top h1{font-weight:700;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.05;margin:0 0 .55rem;color:#1c1c1c}
+.authors{font-size:1.1rem;margin:0 0 1rem}
+.authors sup{font-size:.68em}
+.authors .aff{display:block;font-size:.95rem;color:var(--muted);margin-top:.2rem}
+.links{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.lgroup{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem}
+.lname{font-weight:700;font-size:1.05rem;min-width:4.8rem;text-align:right;margin-right:.25rem}
+.lgroup.mtc .lname{color:var(--mtc-ink)}
+.lgroup.next .lname{color:var(--next-ink)}
+.links .button{min-height:38px;height:auto;font-size:.92rem;padding:.35em 1.05em}
+.tldr{max-width:880px;margin:1.4rem auto 0;padding:14px 20px;border-radius:10px;background:#f4f4f4;text-align:left;font-size:1.06rem;line-height:1.55}
+.tldr b{margin-right:.45rem}
+.links .soon{background:#6b6b6b;border-color:transparent;color:#fff;cursor:default}
+.links a.button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.teaser{max-width:1400px;margin:0 auto;padding:12px 16px 0}
+.teaser video{width:100%;aspect-ratio:16/3;display:block;border-radius:8px;background:#000}
+.teaser p{text-align:center;color:var(--muted);margin:.6rem 0 0}
+.systems{max-width:1100px;margin:0 auto;padding:48px 16px 56px}
+.systems h2{font-size:1.6rem;font-weight:600;text-align:center;margin-bottom:1.2rem;color:#1c1c1c}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px}
+.arrow{align-self:center;display:flex;justify-content:center;color:#8c8c8c}
+.arrow svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:12px;overflow:hidden;color:var(--ink);border:2px solid}
+.card:hover{color:var(--ink)}
+.card:focus-visible{outline:3px solid #000;outline-offset:3px}
+.card.mtc{background:var(--mtc-tint);border-color:var(--mtc)}
+.card.next{background:var(--next-tint);border-color:var(--next)}
+.card img{width:100%;height:100%;min-height:160px;display:block}
+.fit-contain{object-fit:contain;background:#fff}
+.fit-cover{object-fit:cover}
+.card-text{padding:12px 16px 14px}
+.card .name{font-size:1.35rem;font-weight:700;line-height:1.2;margin-bottom:.35rem}
+.card .name span{display:block;font-size:.92rem;font-weight:600;color:var(--muted);margin-top:.1rem}
+.specs{margin:0;padding-left:1.1rem;list-style:disc;font-size:.93rem;line-height:1.4}
+.specs li{margin:.2rem 0}
+.mtc .name{color:var(--mtc-ink)}
+.next .name{color:var(--next-ink)}
+.part{padding:0 0 44px}
+.part.mtc{background:var(--mtc-tint)}
+.part.next{background:var(--next-tint)}
+.rule{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:40px 16px 4px}
+.rule::before,.rule::after{content:"";flex:1;height:3px;border-radius:2px}
+.mtc .rule::before,.mtc .rule::after{background:var(--mtc)}
+.next .rule::before,.next .rule::after{background:var(--next)}
+.rule span{font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);text-align:center}
+.mtc .rule span{color:var(--mtc-ink)}
+.next .rule span{color:var(--next-ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.block{padding-top:28px}
+.block h3{font-size:1.35rem;font-weight:600;line-height:1.2;margin:0 0 .3rem;color:#1c1c1c}
+.line{color:var(--muted);margin:0 0 .8rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px 44px;margin:.3rem 0 1rem}
+.stats b{display:block;font-size:2.4rem;line-height:1.1;font-weight:700}
+.mtc .stats b{color:var(--mtc-ink)}
+.next .stats b{color:var(--next-ink)}
+.stats span{color:var(--muted)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 28px;align-items:center}
+.side .stats{flex-direction:column;gap:14px}
+@media(max-width:700px){.side{grid-template-columns:minmax(0,1fr)}.side .stats{flex-direction:row}}
+.grid{display:grid;gap:14px;margin:0 0 14px}
+.c1{grid-template-columns:minmax(0,1fr)}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.c2,.c3,.cards,.card{grid-template-columns:minmax(0,1fr)}.cards{gap:6px}.arrow svg{transform:rotate(90deg)}.card img{height:auto;min-height:0;aspect-ratio:16/9}.lname{min-width:0;width:100%;text-align:center;margin:0}}
+figure{margin:0}
+figure video,figure img{width:100%;display:block;border-radius:6px;background:#e6e6e6}
+.grid[style] figure video,.grid[style] figure img{aspect-ratio:var(--ar);object-fit:cover}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.35rem;text-align:center}
+.zoom{display:block;cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid #000;outline-offset:3px}
+footer{max-width:1100px;margin:0 auto;padding:40px 16px 40px;color:#6b6b6b;font-size:.9rem;text-align:center}
 </style>
 </head>
 <body>
-  <div class="frame"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+<a class="lab-logo" href="https://robotixx.cs.gmu.edu/" target="_blank" rel="noopener noreferrer"><img src="assets/media/robotixx_logo.gif" alt="RobotiXX Lab, George Mason University"></a>
+<header class="top">
+  <h1>Moving Through Clutter</h1>
+  <p class="authors"><span class="names">Beichen&nbsp;Wang, Tong&nbsp;Xu, Daniel&nbsp;Kosukhin, Yuen&#8209;Hei&nbsp;Yeung, Yuanjie&nbsp;Lu, Xuesu&nbsp;Xiao</span><span class="aff">George&nbsp;Mason&nbsp;University</span></p>
+  <div class="links"><div class="lgroup mtc"><span class="lname">MTC</span><a class="button is-rounded is-dark" href="https://arxiv.org/abs/2609.21107" target="_blank" rel="noopener noreferrer">Paper</a><span class="button is-rounded soon">Code (coming soon)</span></div><div class="lgroup next"><span class="lname">MTC 2.0</span><span class="button is-rounded soon">Paper (coming soon)</span><span class="button is-rounded soon">Code (coming soon)</span></div></div>
+  <p class="tldr"><b>TL;DR</b>Real-world environments are often highly cluttered, so humanoids must learn to move through clutter. We provide a VR-based data collection system that helps humanoids learn scene-aware locomotion from human demonstrations, without the high cost of physically rebuilding real environments.</p>
+</header>
 
-  <main>
-    <!-- [2] venue -->
-    <div class="badge rise d1">ActiVis Workshop @ CVPR 2026</div>
+<section class="teaser">
+  <video src="assets/media/teaser.mp4" poster="assets/media/teaser.jpg" muted loop playsinline preload="auto" aria-label="A real take in a scanned room: third person, top view, first person"></video>
+  <p>MTC 2.0 (coming soon): a real take in a scanned room, in third person, from above and in first person.</p>
+</section>
 
-    <!-- [3] title — replace with the real paper title -->
-    <h1 class="title rise d2">Moving Through <em>Clutter</em></h1>
-    <p class="tagline rise d2">Scene-aware whole-body humanoid locomotion in cluttered 3D environments.</p>
+<section class="systems">
+  <h2>From MTC to MTC 2.0</h2>
+  <div class="cards"><a class="card mtc" href="#mtc"><img class="fit-contain" src="assets/media/card_mtc.jpg" alt="Operator with a VR headset, controllers and body trackers" loading="lazy"><div class="card-text"><p class="name">MTC<span>Low-cost, first generation</span></p><ul class="specs"><li>PICO 4 Ultra headset and body trackers: standalone, no PC, no physical set</li><li>24 body joints at about 90 Hz</li><li>Generated clutter, scaled by the robot-to-operator height ratio</li></ul></div></a><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></svg></div><a class="card next" href="#mtc2"><img class="fit-cover" src="assets/media/card_next.jpg" alt="Operator in a marker suit in the motion-capture lab" loading="lazy"><div class="card-text"><p class="name">MTC 2.0<span>High-precision upgrade, coming soon</span></p><ul class="specs"><li>Optical markers on body, fingers and headset</li><li>Scanned real rooms with placed objects, rendered on a PC</li><li>Collision warnings and grasp cues in the headset</li></ul></div></a></div>
+</section>
 
-    <!-- [4] authors — replace names / affiliations / links -->
-    <div class="authors rise d3">
-      <a href="#">Beichen&nbsp;Wang</a>,
-      <a href="#">Yuanjie&nbsp;Lu</a>,
-      <a href="#">Linji&nbsp;Wang</a>,
-      <a href="#">Liuchuan&nbsp;Yu</a>,
-      <a href="#">Xuesu&nbsp;Xiao</a>
-    </div>
-    <div class="affil rise d3">George Mason University</div>
+<section class="part mtc" id="mtc"><div class="rule"><span>MTC · low-cost capture</span></div><div class="wrap"><div class="block side"><div><h3>From VR demonstrations to a robot policy</h3><p class="line">An operator moves through generated clutter in VR at the robot&#x27;s scale. The motions are retargeted to the G1 without collisions, and a scene-aware locomotion policy is learned from them.</p></div><div><div class="grid c1"><figure><a class="zoom" href="assets/media/mtc_overview.jpg" target="_blank" rel="noopener"><img src="assets/media/mtc_overview.jpg" alt="Paper figure 1: an operator in VR, the dataset, collision-free retargeting with MTC-SAMR and a scene-aware policy trained with DAgger on a G1" loading="lazy"></a></figure></div></div></div><div class="block"><h3>Overview of MTC</h3><p class="line">MTC-Capturer generates cluttered scenes and records VR demonstrations at the robot&#x27;s scale, forming the paired scene-and-motion MTC-Dataset. MTC-SAMR turns each demonstration into a humanoid reference under clearance, contact and actuation constraints. Teachers with privileged information track the references and are distilled into a student policy that works from onboard observations.</p><div class="grid c1"><figure><a class="zoom" href="assets/media/mtc_pipeline.jpg" target="_blank" rel="noopener"><img src="assets/media/mtc_pipeline.jpg" alt="Paper figure 2, overview of MTC: MTC-Capturer (embodiment rescale, environment generator), MTC-Dataset (dynamic manoeuvres in cluttered environments, paired traversal), MTC-SAMR (sequential motion primitives, trajectory-level optimization), RL distillation (RL motion-tracking teachers, DAgger student with onboard sensing) and Sim2Real on the G1" loading="lazy"></a></figure></div></div><div class="block"><h3>Captured in generated clutter</h3><p class="line">The operator ducks and crawls through the scaled scene as the robot must.</p><div class="grid c3" style="--ar:16/10"><figure><video src="assets/media/scene_build.mp4" poster="assets/media/scene_build.jpg" muted loop playsinline preload="none" aria-label="1. A cluttered scene is generated."></video><figcaption>1. A cluttered scene is generated.</figcaption></figure><figure><img src="assets/media/op_view.jpg" alt="2. The operator sees it in VR at eye height." loading="lazy"><figcaption>2. The operator sees it in VR at eye height.</figcaption></figure><figure><video src="assets/media/human_crawl.mp4" poster="assets/media/human_crawl.jpg" muted loop playsinline preload="none" aria-label="3. The motion is captured: 24 body joints."></video><figcaption>3. The motion is captured: 24 body joints.</figcaption></figure></div></div><div class="block"><h3>Overview of the dataset</h3><div class="grid c1"><figure><video src="assets/media/dataset_wall.mp4" poster="assets/media/dataset_wall.jpg" muted loop playsinline preload="none" aria-label="Clips from the dataset."></video><figcaption>Clips from the dataset.</figcaption></figure></div></div></div></section><section class="part next" id="mtc2"><div class="rule"><span>MTC 2.0 · high-precision upgrade · coming soon</span></div><div class="wrap"><div class="block"><h3>The capture system</h3><p class="line">Scalable, realistic, accurate and adaptable: optical capture of body and fingers, scanned rooms with placed objects, cues in the headset, and scenes resized by the height ratio.</p><div class="grid c1"><figure><a class="zoom" href="assets/media/next_system.jpg" target="_blank" rel="noopener"><img src="assets/media/next_system.jpg" alt="MTC 2.0 data collection: (a) scalable: marker suit, marker gloves, headset with markers; (b) realistic: scanned rooms with placed objects checked by a VLM agent; (c) accurate: body markers, collision warning, grasp cues; (d) adaptable: scene and objects resized by the height ratio" loading="lazy"></a></figure></div></div><div class="block"><h3>Body and fingers from optical markers</h3><div class="grid c3" style="--ar:16/10"><figure><video src="assets/media/lab_wide.mp4" poster="assets/media/lab_wide.jpg" muted loop playsinline preload="none" aria-label="Headset, marker suit and optical cameras."></video><figcaption>Headset, marker suit and optical cameras.</figcaption></figure><figure><video src="assets/media/soma_fit.mp4" poster="assets/media/soma_fit.jpg" muted loop playsinline preload="none" aria-label="The body solved from the suit&#x27;s markers."></video><figcaption>The body solved from the suit&#x27;s markers.</figcaption></figure><figure><img src="assets/media/gloves.jpg" alt="The hand solved from glove markers." loading="lazy"><figcaption>The hand solved from glove markers.</figcaption></figure></div></div><div class="block"><h3>In a scanned real room</h3><div class="grid c3"><figure><img src="assets/media/task_under_desk.jpg" alt="Reaching under a desk." loading="lazy"><figcaption>Reaching under a desk.</figcaption></figure><figure><img src="assets/media/task_close_joints.jpg" alt="With the 24 body joints." loading="lazy"><figcaption>With the 24 body joints.</figcaption></figure><figure><img src="assets/media/task_top.jpg" alt="The task from above." loading="lazy"><figcaption>The task from above.</figcaption></figure></div></div><div class="block"><h3>What the wearer sees</h3><p class="line">Rendered from the scan at the headset&#x27;s pose.</p><div class="grid c3" style="--ar:1/1"><figure><video src="assets/media/fp_take.mp4" poster="assets/media/fp_take.jpg" muted loop playsinline preload="none" aria-label="A real take."></video><figcaption>A real take.</figcaption></figure><figure><img src="assets/media/fp_reach.jpg" alt="Reaching under the desk." loading="lazy"><figcaption>Reaching under the desk.</figcaption></figure><figure><img src="assets/media/fp_carry.jpg" alt="Carrying the mug out." loading="lazy"><figcaption>Carrying the mug out.</figcaption></figure></div></div><div class="block"><h3>From demonstration to robot</h3><p class="line">One demonstration trains one specialist policy in simulation; its rollouts are rendered from the scan as the robot&#x27;s onboard views.</p><div class="grid c1"><figure><a class="zoom" href="assets/media/next_pipeline.jpg" target="_blank" rel="noopener"><img src="assets/media/next_pipeline.jpg" alt="MTC 2.0 pipeline: human demonstration, retargeting, collision-free robot reference, RL tracking in simulation; policy rollout, depth-composited rendering and onboard observations" loading="lazy"></a></figure></div></div><div class="block"><h3>On a humanoid, in the same room</h3><p class="line">Retargeted to a G1 with Inspire hands (kinematic).</p><div class="grid c3" style="--ar:4/3"><figure><img src="assets/media/robot_both.jpg" alt="Human and robot at the same moment." loading="lazy"><figcaption>Human and robot at the same moment.</figcaption></figure><figure><img src="assets/media/robot_close.jpg" alt="The G1 reaching the mug." loading="lazy"><figcaption>The G1 reaching the mug.</figcaption></figure><figure><img src="assets/media/robot_hand.jpg" alt="Inspire hand on the mug." loading="lazy"><figcaption>Inspire hand on the mug.</figcaption></figure></div></div><div class="block"><h3>What the robot sees, with depth</h3><p class="line">Rendered from the scan for the robot&#x27;s head camera and fisheye camera. Depth runs from near (yellow) to far (purple).</p><div class="grid c2"><figure><img src="assets/media/robot_onboard.jpg" alt="Head camera." loading="lazy"><figcaption>Head camera.</figcaption></figure><figure><img src="assets/media/robot_onboard_depth.jpg" alt="Depth." loading="lazy"><figcaption>Depth.</figcaption></figure></div><div class="grid c4" style="--ar:1/1"><figure><img src="assets/media/robot_fisheye_a.jpg" alt="Fisheye, under the desk." loading="lazy"><figcaption>Fisheye, under the desk.</figcaption></figure><figure><img src="assets/media/robot_fisheye_a_depth.jpg" alt="Depth." loading="lazy"><figcaption>Depth.</figcaption></figure><figure><img src="assets/media/robot_fisheye.jpg" alt="Fisheye, carrying the mug." loading="lazy"><figcaption>Fisheye, carrying the mug.</figcaption></figure><figure><img src="assets/media/robot_fisheye_depth.jpg" alt="Depth." loading="lazy"><figcaption>Depth.</figcaption></figure></div></div></div></section><section class="part mtc" id="results"><div class="rule"><span>MTC (first generation) · results on the Unitree G1</span></div><div class="wrap"><div class="block"><h3>On the real robot</h3><div class="grid c2"><figure><video src="assets/media/real_duck.mp4" poster="assets/media/real_duck.jpg" muted loop playsinline preload="none" aria-label="Ducking under a barrier."></video><figcaption>Ducking under a barrier.</figcaption></figure><figure><video src="assets/media/real_crawl.mp4" poster="assets/media/real_crawl.jpg" muted loop playsinline preload="none" aria-label="Crawling under a barrier."></video><figcaption>Crawling under a barrier.</figcaption></figure></div></div></div></section>
 
-    <!-- [5] resources — these are disabled placeholders.
-         To activate one, replace the <span class="btn"> with:
-           <a class="btn live" href="https://..." target="_blank" rel="noopener"><span class="dot"></span>arXiv</a>
-    -->
-    <div class="links rise d4">
-      <a class="btn live" href="https://arxiv.org/pdf/2603.05993" target="_blank" rel="noopener"><span class="dot"></span>Paper</a>
-      <a class="btn live" href="https://arxiv.org/abs/2603.05993" target="_blank" rel="noopener"><span class="dot"></span>arXiv</a>
-      <a class="btn live" href="https://github.com/BWangCN/MTC" target="_blank" rel="noopener"><span class="dot"></span>Code</a>
-      <span class="btn"><span class="dot"></span>Video<span class="soon">soon</span></span>
-    </div>
 
-    <div class="release rise d5"><span class="pulse"></span>Code, data &amp; paper coming soon</div>
-  </main>
+<footer>
+  <p>Scanned rooms: ScanNet++. Objects: Google Scanned Objects and Amazon Berkeley Objects (CC BY 4.0).</p>
+  <p>Page layout after the Nerfies project page.</p>
+</footer>
 
-  <footer class="rise d6">© 2026 · MTC · RobotiXX Lab, George Mason University</footer>
+<script>
+{
+  const vids = document.querySelectorAll("video");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) vids.forEach(v => { v.controls = true; });
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const v = e.target;
+      if (e.isIntersecting && !still) { v.preload = "auto"; v.play().catch(() => {}); } else { v.pause(); }
+    }
+  }, {threshold: 0.25});
+  vids.forEach(v => io.observe(v));
+}
+</script>
 </body>
 </html>
